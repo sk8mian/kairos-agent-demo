@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="128" viewBox="0 0 640 128" shape-rendering="crispEdges">
+<defs>
+ <g id="cloud"><path fill="#effeff" d="M0 24v-8h8V8h12V0h24v8h8v8h12v8z"/><path fill="#fff" d="M8 16V8h12V0h24v8h8v8z"/></g>
+ <g id="bush"><path fill="#65be8b" d="M0 28V16h6V8h8V2h16v6h8v8h8v12z"/><path fill="#91da8b" d="M0 24v-8h6V8h8V2h16v6h4v8h-8v8z"/><path fill="#c6ed8f" d="M10 16v-5h6V7h8v5h-6v4z"/></g>
+ <g id="flower"><path fill="#469869" d="M5 12h3v11H5zM0 15h5v4H0z"/><path fill="#fff" d="M4 0h5v4h4v5H9v4H4V9H0V4h4z"/><path fill="#ffc137" d="M4 4h5v5H4z"/></g>
+ <g id="star" fill="#fff"><path d="M4 0h3v4h4v3H7v4H4V7H0V4h4z"/></g>
+</defs>
+<use href="#cloud" x="8" y="24"/><use href="#cloud" x="182" y="9"/><use href="#cloud" x="398" y="28"/><use href="#cloud" x="555" y="12"/>
+<use href="#star" x="100" y="22"/><use href="#star" x="374" y="14"/><use href="#star" x="515" y="45"/>
+<path fill="#9cd6c2" d="M0 73h32v9h20v7h30v8h64v-8h25v-6h18v-8h17v-7h36v7h20v8h16v9h95V79h21v-9h17v-8h12v-6h27v6h15v9h11v8h18v9h56v-8h26v-8h24v-9h23v10h17v55H0z"/>
+<path fill="#b5e7a1" d="M0 89h43v10h42v6h204V94h23v-9h25v-7h35v9h21v8h104V84h18V74h36v8h16v8h73v38H0z"/>
+<use href="#bush" x="10" y="84"/><use href="#bush" x="44" y="92"/><use href="#bush" x="376" y="91"/><use href="#bush" x="558" y="88"/><use href="#bush" x="591" y="80"/>
+<path fill="#86d480" d="M0 106h640v22H0z"/><path fill="#c6ed87" d="M0 106h640v6H0zM0 120h46v4H0zm137-4h27v4h-27zm53 6h34v4h-34zm154-6h38v4h-38zm151 5h62v4h-62z"/>
+<path fill="#5fbd75" d="M21 114h7v4h-7zm7-4h4v4h-4zm126 11h12v4h-12zm116-6h8v4h-8zm8-4h4v4h-4zm122 10h14v4h-14zm126-7h8v4h-8zm8-4h4v4h-4zm77 7h14v4h-14z"/>
+<use href="#flower" x="48" y="95"/><use href="#flower" x="236" y="99"/><use href="#flower" x="445" y="93"/><use href="#flower" x="462" y="100"/><use href="#flower" x="583" y="96"/>
+</svg>

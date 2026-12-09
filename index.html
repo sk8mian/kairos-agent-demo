@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kairos · 个人 Agent 双端原型</title><link rel="icon" href="assets/k.svg">
+<link rel="stylesheet" href="assets/intro.css"><style>
+*{box-sizing:border-box}body{--bg:#f0f1f3;--fg:#202126;--paper:white;--sub:#60646c;--line:#dadce1;--group:#e4e6ea;background:var(--bg);margin:0;color:var(--fg);font:14px system-ui,-apple-system,"PingFang SC",sans-serif}body[data-skin=aurora]{color-scheme:dark;--bg:#080a11;--fg:#f4f4ff;--paper:#171a26;--line:#2c3041;--group:#10131e;--sub:#b1b6cf;background:radial-gradient(ellipse at 50% 40%,#181931,transparent 70%),var(--bg)}body[data-skin=meadow]{--bg:#eff6e9;--group:#e1ecde;--line:#cad9c8}body[data-skin=bare]{--bg:#f8f8f7}
+header,nav,.themes,b,section,.bar,.address,button{display:flex;align-items:center}
+header{height:78px;justify-content:space-between;gap:12px;padding:0 3%;margin:auto;max-width:1720px}b{font:bold 23px Arial;letter-spacing:-1px;gap:8px}b img{width:26px}
+button,select{font:500 13px system-ui;color:var(--sub);border:none;background:none;cursor:pointer;white-space:nowrap;padding:0 13px;height:38px;gap:7px;border-radius:99px}
+nav,.themes{border:1px solid var(--line);background:var(--group);border-radius:99px;padding:3px}
+button[aria-pressed=true]{color:var(--fg);background:var(--paper);box-shadow:0 1px 4px #0001}
+button:hover,select:hover{color:var(--fg)}select{background:var(--paper);border:1px solid var(--line);height:44px;max-width:190px}
+.themes i{width:13px;height:13px;border-radius:50%;background:#fa414b}.themes button:nth-child(2) i{background:linear-gradient(125deg,#6dfcff,#7652ff,#f087ed)}.themes button:nth-child(3) i{background:white;border:1px solid #aaa}.themes button:last-child i{background:linear-gradient(#91d7fc 52%,#76cb76 52%)}
+section{justify-content:center;gap:clamp(22px,3vw,62px);padding:8px 3% 22px;height:calc(100dvh - 78px);max-width:1720px;margin:auto}
+iframe{display:block;border:0;width:100%;height:100%;background:var(--paper)}
+.phone{position:relative;flex:none;box-shadow:0 14px 44px -13px #15182655;border-radius:var(--outer)}
+.frame{position:absolute;top:0;left:0;transform-origin:0 0;background:#151518;box-shadow:0 0 0 2px #85868c;box-sizing:content-box;padding:9px;border-radius:calc(var(--radius) + 9px)}
+.phone iframe{border-radius:var(--radius)}
+@supports(corner-shape:squircle){.frame,.phone iframe{corner-shape:superellipse(1.25)}}
+.web{flex:1;min-width:0;height:min(100%,960px);border:1px solid var(--line);background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 12px 38px -22px #11142d44}
+.bar{height:40px;gap:6px;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--line);position:relative}.bar i{width:10px;height:10px;background:#ff7069;border-radius:50%}.bar i+i{background:#ffc04a}.bar i+i+i{background:#49c77c}
+.address{position:absolute;left:26%;width:48%;background:var(--group);border-radius:7px;justify-content:center;color:var(--sub);font-size:11px;height:24px}.web iframe{height:calc(100% - 40px)}
+[data-view=phone] .web,[data-view=web] .phone,[data-view=web] select{display:none}
+[data-view=web] .web{max-width:1500px}
+@media(max-width:1130px){header{gap:5px;padding:0 1.5%}button,select{padding:0 9px;font-size:12px}b{font-size:0;gap:0}}
+@media(max-width:960px){header{height:112px;flex-wrap:wrap;justify-content:center;gap:6px 12px;align-content:center}.themes{order:5;flex-basis:70%;justify-content:center}.themes button{flex:1;justify-content:center}section{height:calc(100dvh - 112px)}nav button:first-child{display:none}body[data-view=both] .web{display:none}}
+@media(max-width:620px){body{visibility:hidden}}
+body[data-skin=aurora]{background:#101216;--group:#191d23;--paper:#23272f;--line:#323943}
+body[data-skin=paper]{--bg:#eae4d6;--paper:#fffdf5;--group:#e0d9c8;--line:#d2c9b6}
+body[data-skin=film]{--bg:#e5e5e3;--group:#d6d6d2;--paper:#fafaf7}
+body[data-skin=terminal]{color-scheme:dark;--bg:#091413;--paper:#142524;--group:#0e1c1b;--fg:#e3fff3;--line:#314541;--sub:#aac4ba}
+.themes [data-skin-id=film] i{background:linear-gradient(90deg,#202020 50%,#ff9938 50%)}
+.themes [data-skin-id=paper] i{background:#f6d384;border:1px solid #c7a766}
+.themes [data-skin-id=terminal] i{background:#17c38c;box-shadow:inset 0 0 0 3px #163931}
+@media(min-width:961px) and (max-width:1250px){.themes button{padding-inline:8px;gap:5px}header{gap:4px;padding-inline:1%}b{font-size:0;gap:0}nav button,#reset{padding-inline:7px}}
+@media(max-width:960px){.themes{flex-basis:95%;max-width:590px}.themes button{padding-inline:6px}}
+</style>
+<body><header><b><img src="assets/k.svg" alt="">Kairos</b><div class="themes" aria-label="界面风格"></div><nav></nav><select aria-label="手机预览尺寸"></select><button id="collectionOpen" data-collection>卡包与卡牌</button><button id="brandPlay" aria-label="开屏预览" title="开屏预览"><svg viewBox="0 0 16 16"><path d="M3 1L15 8 3 15Z"/></svg><span>开屏预览</span></button><button id="reset">重置演示</button></header>
+<section><div class="phone"><div class="frame"><iframe title="手机 App"></iframe></div></div><div class="web"><div class="bar"><i></i><i></i><i></i><div class="address">Kairos</div></div><iframe title="网页端"></iframe></div></section>
+<script src="assets/skins.js"></script><script>
+const q=s=>document.querySelector(s),url=new URL(location.href),params=url.searchParams
+const devices={ios:[440,956,62,'iPhone · 440 × 956'],android:[412,915,32,'Android · 412 × 915'],play:[360,640,24,'Play · 360 × 640']}
+let device=Object.hasOwn(devices,params.get('device'))?params.get('device'):'ios'
+const frames=[...document.querySelectorAll('iframe')]
+const mobileView=()=>location.replace('client.html?mobile&skin='+currentSkin+(params.has('device')?'&device='+device:'')+location.hash)
+if(innerWidth<=620||matchMedia('(pointer:coarse) and (max-height:540px)').matches)mobileView()
+else{
+const remember=()=>{if(location.protocol!=='file:')history.replaceState(null,'',url)}
+function send(){frames.forEach(f=>f.contentWindow.postMessage({skin:currentSkin,device},'*'))}
+function choose(key){
+ setSkin(key);params.set('skin',key);remember()
+ q('.themes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skinId===currentSkin))
+ send()
+}
+q('.themes').innerHTML=skinButtons()
+q('.themes').onclick=e=>{const b=e.target.closest('button');if(b)choose(b.dataset.skinId)}
+q('select').innerHTML=Object.entries(devices).map(([k,d])=>'<option value="'+k+'">'+d[3]+'</option>').join('')
+q('select').value=device
+function resize(){
+ const [w,h,r]=devices[device],height=q('section').clientHeight-32
+ const scale=Math.min(1,Math.max(.1,height/(h+18)),(innerWidth-56)/(w+18))
+ Object.assign(q('.phone').style,{width:(w+18)*scale+'px',height:(h+18)*scale+'px',borderRadius:(r+9)*scale+'px'})
+ Object.assign(q('.frame').style,{width:w+'px',height:h+'px',transform:'scale('+scale+')'})
+ q('.frame').style.setProperty('--radius',r+'px')
+}
+q('select').onchange=e=>{device=e.target.value;params.set('device',device);remember();resize();send()}
+const modes=['both','phone','web']
+function view(v){
+ document.body.dataset.view=v
+ q('nav').innerHTML=modes.map((m,i)=>'<button aria-pressed="'+(m===v)+'" onclick="view(\''+m+'\')">'+['双端','手机','网页'][i]+'</button>').join('')
+ resize()
+}
+view(params.has('web')?'web':innerWidth<=960?'phone':'both')
+addEventListener('resize',()=>{if(innerWidth<=620)mobileView();else resize()})
+frames.forEach((f,i)=>{f.onload=send;f.src='client.html?'+(i?'web':'phone')+'&device='+device+'&skin='+currentSkin+location.hash})
+choose(currentSkin)
+addEventListener('message',e=>{if(frames.some(f=>e.source===f.contentWindow)&&Object.hasOwn(skins,e.data?.chooseSkin))choose(e.data.chooseSkin)})
+q('#reset').onclick=()=>{if(confirm('重置所有项目、对话、个人记忆、资料与产出，恢复初始演示？'))frames[0].contentWindow.postMessage('reset','*')}
+}
+</script><script src="assets/intro.js"></script></body></html>

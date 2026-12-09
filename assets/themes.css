@@ -1,0 +1,213 @@
+/* Theme-independent geometry. The phone iframe stays in logical units. */
+body{--tap:44px;--sheet:28px;--gutter:20px;--safe:0px;--top:0px;--round:22px}
+body[data-device=android]{--tap:48px;--sheet:28px;--gutter:16px;--round:20px}
+body.phone{--safe:34px;--top:60px}
+body.phone[data-device=android]{--safe:24px;--top:32px}
+body.mobile{--safe:env(safe-area-inset-bottom,0px);--top:env(safe-area-inset-top,0px)}
+body:not(.web){--pad:var(--gutter);font-size:16px}
+body.mobile #app{padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
+body.mobile header{padding-top:var(--top)}
+body.phone .os{height:var(--top);padding-inline:44px;flex:none}
+body.phone .os svg{width:56px;height:16px;fill:currentColor;stroke:none}
+body.phone .os i{width:123px;height:36px;top:11px;border-radius:999px;background:#000}
+body.phone[data-device=android] .os{padding-inline:20px}
+body.phone[data-device=android] .os i{width:14px;height:14px;top:9px}
+body.phone:after{content:"";position:fixed;bottom:9px;left:50%;transform:translateX(-50%);height:5px;width:138px;border-radius:999px;pointer-events:none;background:currentColor}
+body.phone[data-device=android]:after{width:104px;height:4px;bottom:7px}
+body:not(.web) footer{padding-bottom:max(10px,var(--safe))}
+body:not(.web) .top{height:var(--tap);padding-inline:var(--pad) 10px}
+body:not(.web) button,body:not(.web) #send button,body:not(.web) .heading button,body:not(.web) .top button,body:not(.web) .steps button{min-width:var(--tap);min-height:var(--tap)}
+body:not(.web) #send input{min-height:var(--tap);font-size:16px}
+body:not(.web) #send{padding:5px;gap:2px;border-radius:999px}
+body:not(.web) .primary,body:not(.web) .secondary,body:not(.web) #quick button,body:not(.web) .filters button{border-radius:999px;font-size:14px}
+body:not(.web) #quick{gap:6px;flex-wrap:wrap;padding-bottom:7px}
+body:not(.web) #quick button{padding:0 12px}
+body:not(.web) .filters{flex-wrap:wrap;gap:5px}
+body:not(.web) .filters button{padding-inline:10px}
+body:not(.web) dialog{padding-inline:var(--gutter);border-radius:var(--sheet) var(--sheet) 0 0;padding-bottom:calc(var(--safe) + 14px);max-height:calc(100dvh - var(--top) - 8px)}
+body:not(.web) dialog.cards{padding-bottom:0}
+body:not(.web) .sticky{padding-bottom:calc(var(--safe) + 12px);flex-wrap:wrap;gap:6px}
+body:not(.web) .sticky .secondary{margin:0}
+body:not(.web) .heading{padding-block:9px}
+body:not(.web) .summary{border-radius:var(--round)}
+body:not(.web) .summary .file{border-radius:calc(var(--round) - 14px)}
+body:not(.web) .grid{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+body:not(.web) .pack{overflow-y:auto}
+body:not(.web) #packStage{height:min(48dvh,460px)}
+body:not(.web) .pack-touch{scale:min(.86,calc(43dvh / 478px),calc((100vw - 44px) / 346px))}
+body:not(.web) .msg .bubble{line-height:1.52}
+.skin-list{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:999px;background:var(--tint);margin-bottom:14px}
+.skin-list button{min-height:var(--tap);font-size:14px;border-radius:999px}
+.skin-list [aria-pressed=true]{background:var(--paper,white);box-shadow:0 1px 6px #15152018;font-weight:600}
+.field,.readout{display:none}
+@media(max-height:720px){
+ body:not(.web) .history{gap:10px}
+ body:not(.web) #quick{padding:0;gap:4px}
+ body:not(.web) #quick button{font-size:13px;padding:0 9px}
+ body:not(.web) footer{padding-top:2px}
+ body:not(.web) .summary>span:last-child{display:flex}
+}
+@media(max-width:350px){body:not(.web){--gutter:12px}body:not(.web) #quick button{padding:0 7px;font-size:12px}}
+/* Shared neutral surface */
+body:not([data-skin=meadow]){
+ --paper:#fff;--panel:#f7f7f8;--raised:#f2f2f4;--fg:#222329;--muted:#707178;--line:#e7e7ea;--ink:#24252b;--tint:#f1f1f4;--on:#fff;--accent:#e73b47;--soft:#fafafa;
+ color:var(--fg);background:var(--paper);scrollbar-color:var(--line) transparent
+}
+body[data-skin=aurora]{color-scheme:dark;--paper:#0c0e18;--panel:#10121f;--raised:#1c2031;--fg:#f1f2ff;--muted:#a7abc2;--line:#292e44;--ink:#c6cdff;--on:#101220;--tint:#20243a;--accent:#a7a8ff;--soft:#141725}
+body:not([data-skin=meadow]) :is(main,header,footer,#rail,.heading,.sticky,dialog:not(.pack)){background:var(--paper);color:var(--fg)}
+body:not([data-skin=meadow]) :is(.top,.os,.me .bubble,.summary,.summary strong,.summary b,aside button,.profile,#quick button,.secondary,#send input,.file,.steps .done,.steps .current,.agent-card,.agent-card p){color:var(--fg)}
+body:not([data-skin=meadow]) :is(.top,.os,.sync,.date,.profile,aside button,.summary,.summary strong,.secondary,#quick button,#send,aside,.row,.item,#rail){border-color:var(--line);box-shadow:none}
+body:not([data-skin=meadow]) :is(.sync,.date,.row small,.steps button:not(.done,.current),.item small,aside h5,dialog p,#add){color:var(--muted)}
+body:not([data-skin=meadow]) :is(aside,.agent-card,.note,textarea,.file,.avatar,.me .bubble,.steps i,.heading button,.active,.steps .current){background:var(--raised);color:var(--fg)}
+body:not([data-skin=meadow]) aside{background:var(--panel)}
+body:not([data-skin=meadow]) :is(.secondary,aside .new,.summary),body:not([data-skin=meadow]) :is(#quick button,#send){background:var(--paper);border:1px solid var(--line);box-shadow:none}
+body:not([data-skin=meadow]) :is(.primary,#submit,.steps .current i){background:var(--ink);color:var(--on);box-shadow:none;border:0}
+body:not([data-skin=meadow]) button:hover:not(.primary,#submit,.identity,.strip,.cover,.tear-control){background:var(--raised)}
+body:not([data-skin=meadow]) :is(.primary:hover,#submit:hover){filter:brightness(1.14)}
+body:not([data-skin=meadow]) :is(button,a):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body:not([data-skin=meadow]) #send:focus-within{border-color:var(--muted)}
+body:not([data-skin=meadow]) #send input::placeholder{color:var(--muted)}
+body:not([data-skin=meadow]) .online-dot{display:none}
+body:not([data-skin=meadow]) .summary{background:var(--soft);border-radius:20px}
+body:not([data-skin=meadow]) .summary strong{border-bottom-style:solid}
+body:not([data-skin=meadow]) .summary>span{font-size:14px}
+body:not([data-skin=meadow]) .me .bubble{border:0;border-radius:21px}
+body:not([data-skin=meadow]) .top{height:var(--tap);padding-inline:var(--pad) 12px}
+body:not([data-skin=meadow]) #status{height:119px;background:transparent;border:0}
+body:not([data-skin=meadow]) .scene{position:relative;isolation:isolate;gap:2px;padding:0}
+body:not([data-skin=meadow]) .scene .identity:before{display:none}
+body:not([data-skin=meadow]) .scene .strip{border:0;box-shadow:none;background:transparent;color:var(--fg);gap:7px;padding:5px 8px;width:205px;min-height:var(--tap);justify-content:center;border-radius:22px}
+body:not([data-skin=meadow]) .mission>span{color:var(--muted)}
+body:not([data-skin=meadow]) .track i{background:var(--line);height:3px}
+body:not([data-skin=meadow]) .track .cleared{background:var(--ink)}
+body:not([data-skin=meadow]) .track .here{background:linear-gradient(90deg,var(--ink) var(--fill,0%),var(--accent) var(--fill,0%))}
+body:not([data-skin=meadow]) .steps .done i{color:var(--ink)}
+body:not([data-skin=meadow]) .steps button:after{background:var(--line)}
+body:not([data-skin=meadow]) .history{padding-top:14px;max-width:780px}
+body:not([data-skin=meadow]).web footer{margin-inline:auto;width:100%;max-width:780px}
+body:not([data-skin=meadow]) #chat{scrollbar-color:var(--line) transparent}
+body:not([data-skin=meadow]) .pack .heading{color:#fff;background:#141726}
+body:not([data-skin=meadow]) .pack p{color:#d6dbef}
+body:not([data-skin=meadow]) .pack .primary{background:white;color:#1b1c25}
+body:not([data-skin=meadow]) .primary,body:not([data-skin=meadow]) .secondary{border-radius:999px}
+body:not([data-skin=meadow]) .file{border-radius:9px}
+/* Aurora */
+body[data-skin=aurora] #status{height:clamp(155px,24dvh,245px)}
+body[data-skin=aurora] .field{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mask-image:linear-gradient(transparent,#000 15%,#000 78%,transparent)}
+body[data-skin=aurora] .scene{background:radial-gradient(ellipse 38% 60% at 50% 41%,#5341b65e,transparent),radial-gradient(ellipse 42% 50% at 20% 38%,#087da122,transparent),radial-gradient(ellipse 38% 51% at 75% 44%,#ce28f126,transparent)}
+body[data-skin=aurora] .identity{position:absolute;top:43%;translate:0 -50%;filter:drop-shadow(0 0 14px #ff46704d)}
+body[data-skin=aurora] .scene .strip{position:absolute;bottom:0;width:232px;background:#0c0e18cf;backdrop-filter:blur(12px);padding:8px 16px;border:1px solid #adb1ff2a;border-radius:24px}
+body[data-skin=aurora] .readout{display:block;font-weight:600;word-spacing:8px;font-variant-numeric:tabular-nums;color:#c2ebff}
+body[data-skin=aurora] .readout+.mission b{display:none}
+body[data-skin=aurora] .strip:has(.readout){display:grid;grid-template-columns:1fr auto;width:min(310px,90%)}
+body[data-skin=aurora] .strip:has(.readout) .track{margin:0;width:100%;grid-column:1/-1;border-radius:4px;height:3px;background:linear-gradient(95deg,#62e9fa,#a48dff,#e390ff) no-repeat #282c42;background-size:var(--ratio) 100%;transition:background-size .25s linear}
+body[data-skin=aurora] .strip:has(.readout) .track i{display:none}
+body[data-skin=aurora] .scene[data-state=done] .identity{animation:reveal .6s ease-out}
+@keyframes reveal{0%{scale:.74;filter:drop-shadow(0 0 32px #b1eeff)}60%{scale:1.12}100%{scale:1}}
+body[data-skin=aurora] .me .bubble{background:linear-gradient(110deg,#233452,#32264e);border:1px solid #44426a}
+body[data-skin=aurora] :is(.primary,#submit){background:linear-gradient(107deg,#8bf2fd,#b7b5ff 60%,#f3bbff);color:#121325;box-shadow:0 3px 22px #8e7bff20}
+body[data-skin=aurora] #send{background:linear-gradient(#151827,#151827) padding-box,linear-gradient(110deg,#42849c,#423c64,#97548b) border-box;border-color:transparent}
+body[data-skin=aurora] .summary{background:linear-gradient(135deg,#161d30,#191629);border-color:#363951}
+body[data-skin=aurora] .summary .file{color:#9feafa;background:#28374d}
+body[data-skin=aurora] .agent-card p{color:var(--muted)}
+/* Bare */
+body[data-skin=bare] :is(aside,#rail,#quick,.date,.sync,.top strong,.track,.summary>span,.summary .file,.summary strong svg,.mission>span:not(:has(.time)),.mission>svg){display:none}
+body[data-skin=bare] :is(.top,footer,.history){max-width:710px;margin-inline:auto;width:100%}
+body[data-skin=bare] .top{justify-content:flex-end;padding-inline:var(--pad)}
+body[data-skin=bare] .top:before{content:"小 K";margin-right:auto;font-size:16px;font-weight:600}
+body[data-skin=bare] #status{height:98px}
+body[data-skin=bare] .scene .identity{width:48px;height:48px}
+body[data-skin=bare] .scene .little-k{width:39px;height:39px}
+body[data-skin=bare] .scene .strip{width:auto;min-width:80px;padding:0 10px}
+body[data-skin=bare] .mission b{font-size:13px;font-weight:400;color:var(--muted)}
+body[data-skin=bare] .mission{justify-content:center;gap:8px}
+body[data-skin=bare] .history{gap:18px;padding-top:clamp(16px,5dvh,66px)}
+body[data-skin=bare] .summary{background:none;border:0;padding:0;width:auto;min-height:var(--tap);border-radius:0}
+body[data-skin=bare] .summary strong{border:0;margin:0;padding:0;color:var(--muted);font-weight:400;font-size:14px}
+body[data-skin=bare] .summary strong:after{content:"↗"}
+body[data-skin=bare] .summary>span:nth-child(3){display:flex;gap:8px;margin:0}
+body[data-skin=bare] .summary>span:nth-child(3) b{font-weight:400;color:var(--muted)}
+body[data-skin=bare] :is(#send,.secondary){border:0;background:var(--panel);border-radius:999px}
+body[data-skin=bare] .secondary{background:none;color:var(--muted)}
+body[data-skin=bare] .me .bubble{background:var(--panel)}
+body[data-skin=bare] #send:focus-within{box-shadow:0 0 0 1px var(--line)}
+@media(max-height:730px){
+ body:not([data-skin=meadow]) #status{height:96px}
+ body[data-skin=aurora] #status{height:140px}
+ body[data-skin=bare] #status{height:82px}
+ body[data-skin=bare] .history{padding-top:12px;gap:11px}
+ body:not([data-skin=meadow]) .history{gap:10px;padding-block:8px}
+ body:not([data-skin=meadow]) .date{display:none}
+}
+@media(max-height:540px){
+ body #app main #status{height:54px}
+ body #app main .scene{flex-direction:row;gap:12px}
+ body #app main .scene :is(.strip,.identity){position:relative;top:auto;translate:none;bottom:auto}
+ body #app main .scene .little-k{width:36px;height:36px}
+ body #quick{display:none}
+ body.mobile footer{padding-block:3px max(4px,var(--safe))}
+}
+body:not([data-skin=meadow]) .history .bubble{color:var(--fg);box-shadow:none}
+body[data-skin=bare] #chat .summary{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:0 10px;border:none;background:transparent;color:var(--muted)}
+body[data-skin=bare] #chat .summary strong{color:var(--muted);font-size:14px}
+body[data-skin=bare] #chat .summary strong:after{display:none}
+body[data-skin=bare] #chat .summary>span:nth-child(3){display:flex;font-size:0;gap:0}
+body[data-skin=bare] #chat .summary>span:nth-child(3) b{font-size:14px;color:var(--muted)}
+body[data-skin=bare] #chat .summary>span:nth-child(3):after{content:"↗";font-size:14px;padding-left:7px}
+body[data-skin=bare] #chat .secondary,body[data-skin=bare] #send{border:none}
+body[data-skin=bare] #send{background:var(--panel)}
+body[data-skin=bare] #chat .secondary{color:var(--muted)}
+body[data-skin=aurora] #chat .summary{background:linear-gradient(135deg,#161d30,#191629);border-color:#363951}
+body[data-skin=aurora] .scene .strip:has(.readout) .track{background-color:#363954;background-image:linear-gradient(95deg,#62e9fa,#a48dff,#e390ff);background-size:var(--ratio,0%) 100%;background-repeat:no-repeat}
+body[data-skin=aurora] .steps button:not(.current,.done) i{color:var(--muted);background:var(--raised)}
+body[data-skin=aurora] .steps .current i{background:#bbc8ff;color:#111527}
+body[data-skin=aurora] .scene[data-state=look] .identity{filter:drop-shadow(0 0 16px #9665ff99)}
+body[data-skin=aurora] .summary .file{color:#9feafa}
+body:not(.web) .summary strong{font-size:16px}
+body:not(.web) .summary>span{font-size:14px}
+body:not(.web) .row,body:not(.web) .primary,body:not(.web) .secondary{font-size:15px}
+body:not(.web) .mission b{font-size:15px}
+body:not(.web) .identity,body:not(.web) #send button,body:not(.web) .top button,body:not(.web) .heading button{border-radius:50%}
+body:not(.web) .summary .file{border-radius:calc(var(--round) - 14px)}
+body:not(.web) .heading button{flex:none}
+body:not(.web) dialog .heading strong{overflow-wrap:anywhere;line-height:1.3}
+body:not(.web) .summary{border-radius:var(--round)}
+body:not(.web) .scene .strip{border-radius:999px}
+body:not(.web) .scene .strip:has(.readout){border-radius:999px}
+body.phone .os{pointer-events:none}
+body.phone dialog:after{content:"";position:fixed;bottom:9px;left:50%;translate:-50% 0;height:5px;width:138px;border-radius:999px;pointer-events:none;background:currentColor}
+body.phone[data-device=android] dialog:after{width:104px;height:4px;bottom:7px}
+body:not(.web) #quick button{font-size:14px}
+body.mobile #app{height:var(--visible-height,100dvh)}
+@media(max-height:680px){
+ body:not(.web) #quick{display:none}
+ body:not(.web) .history{padding-block:8px;gap:9px}
+ body:not(.web) #send{padding:3px}
+ body:not(.web) footer{padding-top:4px}
+ body:not(.web) .summary{padding:9px 14px}
+ body:not(.web) .summary strong{font-size:15px}
+ body:not(.web) .summary>span{font-size:13px}
+ body:not(.web)[data-skin=aurora] #status{height:130px}
+ body:not(.web)[data-skin=aurora] .identity{top:32%}
+}
+@media(max-height:540px){
+ body.mobile #app main #status .identity{top:0}
+ body.mobile #app main .strip{width:min(74%,280px)}
+}
+@media(max-width:369px){
+ body:not(.web) #quick button{font-size:13px;padding-inline:8px}
+ body:not(.web) .primary,body:not(.web) .secondary{padding-inline:12px}
+ body:not(.web) .filters button{padding-inline:7px}
+}
+@media(prefers-reduced-motion:reduce){.scene *{transition:none!important;animation:none!important}}
+@media(max-height:790px){
+ body:not(.web) .pack-touch .tear-control{height:max(68px,calc(var(--tap)*478 / 290))}
+}
+@media(max-height:670px){
+ body:not(.web) .pack-touch .tear-control{height:96px}
+}
+body[data-skin=aurora] .scene .strip .track{margin-left:0}
+body[data-skin=aurora] .scene .strip:has(.readout) .track{width:100%}
+@media(prefers-reduced-motion:reduce){
+ .scene .little-k,.scene .eyes,.scene .pupils,.scene .spark{transform:none!important}
+}

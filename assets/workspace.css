@@ -1,0 +1,96 @@
+body{--side:204px;--subtle:var(--soft,var(--panel,#f3f4ed));--text:var(--fg,#21392f)}
+#app .top{padding-inline:10px;gap:5px;min-height:50px}
+#app .top:before{display:none}
+#app .top .currentName{flex-direction:column;align-items:flex-start;width:auto;min-width:0;gap:1px;flex:1;height:auto;text-align:left;padding-inline:6px}
+#app .top .currentName>*{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#app .top .currentName strong{font-size:14px}
+.currentName small{color:var(--muted);font-size:11px}
+#app .top button svg{width:19px;height:19px}
+#app .top .sync{margin-left:0;font-size:11px}
+#app .scene .agentName{font-size:14px;font-weight:600;gap:4px;min-height:30px}
+.agentName svg{height:14px}
+#app .scene:has(.agentName) .identity{position:relative;inset:auto;translate:0}
+#app .scene:has(.agentName){justify-content:center;align-items:center;display:flex;flex-direction:column;padding:0;gap:3px}
+#app main #status:has(.agentName){height:115px}
+body.web #app aside{width:var(--side);min-width:0;padding:17px 10px 12px;flex:none}
+#app aside .logo,.sideInner .logo{padding:2px 5px 16px;font-size:21px}
+.logo button,.railHead button{margin-left:auto;padding:7px;min-width:32px}
+.library{overflow-y:auto;flex:1;scrollbar-width:thin}
+.library button,.sideInner button,.railInner button,#rail button,.settings{font-size:13px;justify-content:flex-start;text-align:left;padding:10px;max-width:100%;gap:8px}
+.library>button,.sideInner>button,.railInner button,#rail button{width:100%}
+.library h5,#rail h5,.railInner h5{font-size:12px;font-weight:500;color:var(--muted);margin:22px 9px 7px}
+.settings{border-top:1px solid var(--line);border-radius:0;padding-top:15px}
+.proj,.railHead,.metric,.callBtns,#callReply{display:flex;align-items:center;gap:4px}
+.proj .pname{flex:1;min-width:0;font-weight:600}
+.proj .pname:not(.open){opacity:.72}
+.proj button+button{padding:7px}
+.proj button+button svg{width:16px}
+.library button span,.railInner button span,#rail button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.library button.thread{padding-left:34px}
+.library .thread.active{background:var(--tint,#dff3e3)}
+#app #rail{display:none;flex:none;width:225px;padding:18px 10px;border-left:1px solid var(--line)}
+#rail p{font-size:12px;padding-inline:10px;opacity:.72}
+.railHead{padding:0 5px}
+.railHead button{width:auto!important}
+.railInner .railHead{display:none}
+.sideInner .logo{display:none}
+.sideInner .library{margin-block:14px}
+.sideInner .library button,.railInner button{font-size:15px}
+body.web.hideSide #app aside{display:none}
+@media(min-width:740px){
+ body.web.showRail #app #rail{display:block;overflow:auto}
+ body.web.showRail:not(.hideSide){--side:182px;--pad:18px}
+ body.web.showRail:not(.hideSide) #rail{width:195px}
+}
+@media(max-width:739px){body.web #app aside{display:none}}
+body #app .welcome{width:min(100%,560px);margin:0 auto;text-align:center;padding-block:12px}
+.welcome h2{font-size:clamp(21px,3vw,27px);letter-spacing:-.6px;margin:0 0 6px;line-height:1.45}
+.welcome p{margin:0 0 24px;font-size:14px;color:var(--muted)}
+.welcome small{display:block;font-size:11px;color:var(--muted);margin-top:20px}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.jobs button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--subtle);border:1px solid var(--line);border-radius:17px;padding:16px;min-height:99px;justify-content:space-between;font-weight:550;font-size:14px}
+.jobs button svg{width:23px;height:23px;color:var(--c);stroke-width:1.75}
+.jobs button:hover{border-color:var(--c);transform:translateY(-1px)}
+.jobs button:nth-child(1){--c:#ef525c}.jobs button:nth-child(2){--c:#8672ef}.jobs button:nth-child(3){--c:#3485dd}.jobs button:nth-child(4){--c:#149977}.jobs button:nth-child(5){--c:#ce8022}.jobs button:nth-child(6){--c:#3791aa}
+body #app #quick:not(:empty){display:flex;flex-wrap:wrap;gap:6px}
+#quick:empty{display:none}
+#app #send{display:flex;gap:1px;border-radius:32px;align-items:center;max-width:780px;margin:auto}
+#app #send button{flex:none;justify-content:center;border-radius:50%}
+#app #send input{min-width:0;padding:0 4px}
+#app #send [data-h=call]{background:var(--subtle);color:var(--text);margin-right:5px}
+#app #send [data-h=call] svg{width:17px;height:17px}
+#app #send button:hover{filter:brightness(.95)}
+#app #send :is([data-h=dictate],[data-h=call]) svg{stroke-width:2}
+#app #chat:has(.welcome){display:flex;flex-direction:column;justify-content:flex-start}
+#app #chat:has(.welcome) .history{width:100%;margin:auto}
+body .agentPanel input,body .agentPanel textarea{font:inherit;font-size:16px;color:inherit;background:var(--subtle);border:1px solid var(--line);width:100%;min-width:0;padding:12px;border-radius:13px;margin:7px 0 13px}
+.agentPanel textarea{height:130px;resize:vertical}
+.agentPanel .heading strong{max-width:84%;overflow-wrap:anywhere}
+.agentPanel .heading button{margin-left:auto}
+.agentPanel .metric,.agentPanel .linkRow{padding:13px 8px;justify-content:space-between;border-bottom:1px solid var(--line);border-radius:0;width:100%}
+.agentPanel .linkRow span{display:flex;flex:1;align-items:center;justify-content:space-between}
+.linkRow small{color:var(--muted)}
+.agentPanel .cta,.callBtns{flex-wrap:wrap;gap:8px}
+.agentPanel .settings,.agentPanel .secondary{margin:0}
+.agentPanel .metric:last-of-type{margin-bottom:14px}
+.docText,.turns{white-space:pre-wrap;font-size:14px;overflow-wrap:anywhere;line-height:1.8;background:var(--subtle);padding:16px;border-radius:14px;margin:14px 0}
+.turns{max-height:26dvh;overflow:auto}
+.callFace{display:flex;align-items:center;flex-direction:column;text-align:center}
+.callFace .little-k{width:62px;height:62px;margin:10px 0 20px}
+.callBtns{justify-content:center;padding-top:8px}
+#callReply input{flex:1;margin:0}
+#callReply .primary{flex:none}
+.hang{background:#e94049;color:white;padding:12px 22px}
+.voiceState{font-weight:600;margin-top:14px}
+#localSpeech{margin-top:12px}
+body:not(.web) #app .welcome{padding-block:2px}
+body:not(.web) .jobs{grid-template-columns:repeat(2,minmax(0,1fr))}
+body:not(.web) .jobs button{min-height:74px;padding:13px 14px;flex-direction:row;justify-content:flex-start;align-items:center;gap:10px;font-size:15px}
+body:not(.web) .jobs button svg{width:21px;height:21px}
+@media(max-width:540px){.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs button{padding:11px;min-height:70px;justify-content:center;align-items:center;flex-direction:row}#app .top .sync svg{display:none}}
+@media(max-width:390px){body:not(.web) .jobs button{font-size:14px;min-height:62px;padding:10px 8px;gap:6px}#app .top .sync{display:none}#app #send{padding-inline:3px;gap:0}#app #send [data-h=call]{margin-right:0}#app #send input{font-size:15px}}
+@media(max-height:715px){#app main #status:has(.agentName){height:90px}.welcome p{margin-bottom:14px}.welcome small{margin-top:11px}body:not(.web) .jobs button{min-height:58px}}
+body:not(.web) #app .scene .agentName{min-height:var(--tap)}
+body:not(.web) #app main #status:has(.agentName){height:125px}
+body:not(.web) #app .scene:has(.agentName) .identity{flex-shrink:1;min-height:var(--tap)}
+@media(max-height:715px){body:not(.web) #app main #status:has(.agentName){height:102px}}

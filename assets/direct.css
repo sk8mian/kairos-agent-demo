@@ -1,0 +1,56 @@
+.directInfo,.category,.member,.member button,.member span,#matchForm{min-width:0;overflow-wrap:anywhere}
+.directInfo b,.refTitle,#matchForm label{font-weight:600;font-size:15px}
+.directInfo p{margin:4px 0 17px;font-size:14px;color:inherit;opacity:.78}
+#rail .directInfo{margin-top:22px}
+#rail{overflow:auto}
+#matchForm textarea,.refInput,.member select{background:var(--soft,#f5f7f8);color:inherit;border:1px solid var(--line);outline-offset:2px}
+#matchForm textarea{font:inherit;font-size:16px;line-height:1.55;min-height:105px;margin:10px 0 19px}
+.refTitle small{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
+.refInput,.samples,.formEnd,.member,.member button{display:flex;align-items:center;gap:8px}
+.refInput{margin-top:9px;border-radius:14px;padding-left:13px;color:var(--muted)}
+.refInput input{border:0;background:none;flex:1;width:0;font:inherit;font-size:16px;color:var(--fg,#233831);outline:none}
+.refInput:focus-within{border-color:var(--ink)}
+.refInput button{width:44px;height:44px}
+.refInput button svg{width:15px}
+.samples{flex-wrap:wrap;gap:5px;margin-top:8px}
+.samples button{font-size:12px;padding:0 8px;background:var(--soft,#f3f6f6);gap:3px;min-height:36px}
+.samples svg{width:13px}
+.formEnd{justify-content:space-between;margin-top:18px}
+.formEnd button{padding-inline:16px}
+.formEnd button+button{font-size:13px}
+#chat .intro{max-width:470px;padding:6px 0}
+.intro h2{font-size:clamp(19px,3vw,24px);font-weight:600;line-height:1.45;margin:0 0 10px}
+.intro p{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 16px}
+.intro .try{display:flex;align-items:center;text-align:left;gap:12px;padding:14px 16px;border:1px solid var(--line);background:var(--soft,#fffef7);border-radius:18px;width:100%;line-height:1.6}
+.try span{flex:1;font-size:14px}
+.try small{display:block;color:var(--muted);margin-top:5px}
+.try svg{width:16px}
+#chat .summary b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:68%}
+#chat .summary>span{gap:6px}
+#chat .cta{gap:8px}
+#chat .cta button{padding-inline:16px}
+#chat .cta .secondary{margin:0}
+.member{padding:10px 0;justify-content:space-between;border-bottom:1px solid var(--line)}
+.member button{text-align:left;justify-content:flex-start;flex:1}
+.member img{width:40px;height:48px;object-fit:cover;border-radius:8px}
+.member small{display:block;color:var(--muted)}
+.member select{font:inherit;font-size:13px;width:min(47%,235px);height:44px;padding:0 7px;border-radius:10px}
+.category{margin:22px 0}
+.category h3{font-size:15px;margin:0 0 5px}
+#app .scene .strip:not(:has(.track)){justify-content:center}
+body #app .scene .mission{width:100%}
+body #app .scene .track{display:flex}
+#app main #quick{overflow:auto;scrollbar-width:none}
+#quick button{white-space:nowrap}
+#chat .packReady{display:flex;gap:15px;align-items:center;justify-content:flex-start;text-align:left;padding:12px 18px;background:var(--soft,#fff);border:1px solid var(--line);border-radius:18px;width:min(100%,360px)}
+.packReady small{display:block;margin-top:4px;color:var(--muted)}
+.miniPack{position:relative;width:55px;height:96px;flex:none;transform:rotate(-6deg);pointer-events:none}
+.miniPack .pack-touch{position:absolute;inset:0;scale:.2;transform-origin:0 0;width:280px;height:478px;text-align:left}
+.miniPack .tear-control{display:none}
+.packReady>svg{margin-left:auto}
+#chat .packReady .miniPack .pack-touch{scale:.2;transform-origin:0 0}
+#chat .packReady .miniPack{pointer-events:none;overflow:hidden;width:56px;height:96px}
+body[data-skin] dialog.pack .heading{background:#141726;color:white}
+body[data-skin] dialog.pack .heading button{background:#ffffff1c;color:white}
+body[data-skin] dialog.pack p{color:#d6dbef}
+body[data-skin] dialog.pack .primary{background:#fff;color:#191c29}

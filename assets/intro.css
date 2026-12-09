@@ -1,0 +1,33 @@
+#brandPlay{padding:0 7px;font-size:12px;gap:5px;color:var(--fg);border:1px solid var(--line);background:var(--paper)}
+#brandPlay svg{width:12px;height:12px;fill:currentColor}
+.brandIntro,.brandIntro[open]{position:fixed;inset:0;margin:auto;padding:0;border:none;isolation:isolate;overflow:hidden;max-width:none;max-height:none;background:#09090b;color:white;display:grid;place-items:center;color-scheme:dark;box-shadow:none}
+.brandIntro::backdrop{background:#06070be0}
+.brandIntro.portrait[open]{width:100vw;height:100dvh;border-radius:0;padding:0;max-height:100dvh;background:radial-gradient(ellipse,#17171e 0%,#09090b 72%)}
+.brandIntro.wide{width:min(1060px,94vw,155dvh);aspect-ratio:16/9;border-radius:24px}
+.brandIntro video{display:block;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.brandIntro.portrait video{width:158%;height:auto;left:-29%;top:50%;transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 12% 88%,transparent)}
+.brandIntro img{width:100px}
+.brandIntro .brandTools,.brandIntro .skip{position:absolute;z-index:2;display:flex;align-items:center;gap:10px}
+.brandIntro .brandTools{bottom:calc(20px + var(--safe,0px));justify-content:center}
+.brandIntro .skip{right:16px;top:calc(12px + var(--top,0px))}
+body .brandIntro button,body .brandIntro button:hover{font:500 14px system-ui;display:flex;justify-content:center;align-items:center;height:44px;border-radius:100px;color:white;background:#25252bd6;border:1px solid #ffffff38;padding:0 17px}
+body .brandIntro button:hover{background:#45454c}
+@media(min-width:961px) and (max-width:1350px){header:has(#brandPlay){padding:0 1.2%;gap:3px}header:has(#brandPlay) b{font-size:0;gap:0}header:has(#brandPlay) button{padding-inline:7px;font-size:12px}header:has(#brandPlay) select{max-width:140px}}
+@media(max-width:1060px){#brandPlay span{display:none}#brandPlay{padding:0 11px}}
+body[data-skin] #kairosIntro.portrait[open]{
+ background:radial-gradient(ellipse at center,#17171e 0%,#09090b 66%);
+ color:#fff;
+ max-height:100dvh;
+ padding:0;
+ border-radius:0;
+}
+body[data-skin] #kairosIntro.portrait button.skip{background:#29292ebf;color:#fff;border:1px solid #ffffff42}
+body[data-skin] #kairosIntro.portrait .skip:focus-visible{outline:2px solid #fff8;outline-offset:2px}
+#collectionOpen{font-size:12px;padding:0 10px;color:var(--fg);background:var(--paper);border:1px solid var(--line)}
+#packCollection[open]{display:block;position:fixed;inset:0;margin:auto;padding:0;width:min(1440px,96vw);height:92dvh;max-height:none;max-width:none;overflow:hidden;border:none;border-radius:24px;background:#101116}
+#packCollection::backdrop{background:#050608cd}
+#packCollection iframe{display:block;width:100%;height:100%;border:none;background:#101116}
+#kairosIntro .packName{position:absolute;top:calc(26px + var(--top,0px));left:24px;font:500 14px system-ui;color:white}
+@media(max-width:740px){body #packCollection[open]{width:100vw;height:100dvh;border-radius:0;padding:var(--top,env(safe-area-inset-top)) 0 var(--safe,env(safe-area-inset-bottom));background:#101116}#kairosIntro .brandTools{gap:6px}#kairosIntro .brandTools button{padding:0 12px}}
+@media(min-width:961px) and (max-width:1160px){header:has(#brandPlay) .themes button{padding:0 5px;gap:3px}header:has(#brandPlay) select{max-width:112px}}
+@media(min-width:961px) and (max-width:1040px){header:has(#brandPlay) .themes i{display:none}}
